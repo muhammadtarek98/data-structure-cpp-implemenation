@@ -3,14 +3,14 @@ using namespace std;
 //my code
 stk_linked_list::stk_linked_list()
     {
-        top=NULL;
+        top= nullptr;
     }
 stk_linked_list::~stk_linked_list()
 {}
 void stk_linked_list::push(int element)
 {
     node *newitemptr=new node;
-    if(newitemptr==NULL)
+    if(newitemptr==nullptr)
     {
         cout<<"Can't allocate memory";
     }
@@ -23,7 +23,7 @@ void stk_linked_list::push(int element)
 }
 bool stk_linked_list::IsEmpty()
 {
-    if (top==NULL)
+    if (top==nullptr)
         return true;
     return false;
 }
@@ -38,7 +38,7 @@ void stk_linked_list::pop()
         node *temp=new node;
         temp=top;
         top=top->next;
-        temp=temp->next=NULL;
+        temp=temp->next=nullptr;
         delete temp;
     }
 }
@@ -54,10 +54,10 @@ void stk_linked_list::pop()
 void stk_linked_list::print()
 {
     current=top;
-    while (current!=NULL)
+    while (current!=nullptr)
     {
         cout<<current->item;
-        if(current->next!=NULL)
+        if(current->next!=nullptr)
         {
             cout<<"->";
         }

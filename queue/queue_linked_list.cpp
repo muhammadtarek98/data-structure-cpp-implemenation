@@ -2,14 +2,14 @@
 using namespace std;
 queue_linked_list::queue_linked_list()
 {
-    Front=rear=NULL;
+    Front=rear=nullptr;
     Length=0;
 }
 queue_linked_list::~queue_linked_list()
 {}
 bool queue_linked_list::IsEmpty()
 {
-    if(Front==NULL&&rear==NULL&&Length==0)
+    if(Front==nullptr&&rear== nullptr &&Length==0)
     {
         return true;
     }
@@ -21,7 +21,7 @@ void queue_linked_list::enqueue(int element)
     {
         Front=new node;
         Front->item=element;
-        Front->next=NULL;
+        Front->next=nullptr;
         rear=Front;
         Length++;
     }
@@ -29,7 +29,7 @@ void queue_linked_list::enqueue(int element)
     {
         node *nextelement=new node;
         nextelement->item=element;
-        nextelement->next=NULL;
+        nextelement->next=nullptr;
         rear->next=nextelement;
         rear=nextelement;
         Length++;
@@ -45,15 +45,15 @@ void queue_linked_list::dequeue()
         }
     else if(Length==1)
      {
-        Front=NULL;
-        rear=NULL;
+        Front=nullptr;
+        rear=nullptr;
         Length--;
      }
     else
         {
          temp=Front;
          Front=Front->next;
-         temp->next=NULL;
+         temp->next=nullptr;
          Length--;
          delete temp;
         }
@@ -79,13 +79,13 @@ int queue_linked_list::get_rear()
 void queue_linked_list::clearr()
 {
     node *cur;
-    while(Front!=NULL)
+    while(Front!=nullptr)
     {
         cur=Front;
         Front=Front->next;
         delete cur;
     }
-    rear =NULL;
+    rear =nullptr;
     Length=0;
 }
 void queue_linked_list::print()
@@ -94,7 +94,7 @@ void queue_linked_list::print()
     while(cur!=NULL)
     {
         cout<<cur->item;
-        if(cur->next!=NULL)
+        if(cur->next!=nullptr)
         {
             cout<<"->";
         }

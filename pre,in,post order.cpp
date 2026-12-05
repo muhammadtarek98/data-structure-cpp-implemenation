@@ -8,7 +8,7 @@ struct node{
 // depth first traversal
 void preorder(node *pl)///root left right
 {
-  if(pl!=NULL)
+  if(pl!=nullptr)
   {
     cout<<pl->item<<"->";
     preorder(pl->left);
@@ -17,7 +17,7 @@ void preorder(node *pl)///root left right
 }
 void inorder(node *pl)///left root right
 {
-  if(pl!=NULL)
+  if(pl!=nullptr)
   {
     inorder(pl->left);
     cout<<pl->item<<"->";
@@ -26,7 +26,7 @@ void inorder(node *pl)///left root right
 }
 void postorder(node *pl) /// left right root
 {
-  if(pl!=NULL)
+  if(pl!=nullptr)
   {
     postorder(pl->left);
     postorder(pl->right);
@@ -35,7 +35,7 @@ void postorder(node *pl) /// left right root
 }
 void preorder_right(node *pr)///root right left
 {
-  if(pr!=NULL)
+  if(pr!=nullptr)
   {
     cout<<pr->item<<"->";
     preorder_right(pr->right);
@@ -44,7 +44,7 @@ void preorder_right(node *pr)///root right left
 }
 void inorder_right(node *pr)///right root left
 {
-  if(pr!=NULL)
+  if(pr!=nullptr)
   {
     inorder_right(pr->right);
     cout<<pr->item<<"->";
@@ -53,7 +53,7 @@ void inorder_right(node *pr)///right root left
 }
 void postorder_right(node *pr) /// right left root
 {
-  if(pr!=NULL)
+  if(pr!=nullptr)
   {
     postorder_right(pr->right);
     postorder_right(pr->left);
@@ -63,7 +63,7 @@ void postorder_right(node *pr) /// right left root
 //breadth first traversal
 void levelorder(node *p)
 {
-    if(p==NULL)
+    if(p==nullptr)
     {
       return;
     }
@@ -73,19 +73,15 @@ void levelorder(node *p)
     {
       node *f=q.front();
       cout<<f->item<<"->";
-      if(f->left!=NULL)
+      if(f->left!=nullptr)
       {
         q.push(f->left);
       }
-      if(f->right!=NULL)
+      if(f->right!=nullptr)
       {
         q.push(f->right);
       }
       q.pop();
     }
 }
-int main()
-{
-    ///fast();
-    return 0;
-}
+

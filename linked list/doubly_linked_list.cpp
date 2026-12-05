@@ -3,8 +3,8 @@ using namespace std;
 //my code
 doubly_linkedlist::doubly_linkedlist()
   {
-    first=NULL;
-    last=NULL;
+    first= nullptr;
+    last=nullptr;
     length=0;
   }
 doubly_linkedlist::~doubly_linkedlist()
@@ -24,12 +24,12 @@ bool doubly_linkedlist::IsEmpty()
     if(length==0)
     {
       first=last=newnode;
-      newnode->prev=newnode->next=NULL;
+      newnode->prev=newnode->next=nullptr;
     }
     else
     {
       newnode->next=first;
-      newnode->prev=NULL;
+      newnode->prev=nullptr;
         first->prev=newnode;
         first=newnode;
     }
@@ -42,11 +42,11 @@ bool doubly_linkedlist::IsEmpty()
     if(length==0)
     {
       first=last=newnode;
-      newnode->prev=newnode->next=NULL;
+      newnode->prev=newnode->next=nullptr;
     }
     else
     {
-      newnode->next=NULL;
+      newnode->next=nullptr;
       newnode->prev=last;
       last->next=newnode;
       last=newnode;
@@ -98,13 +98,13 @@ bool doubly_linkedlist::IsEmpty()
      else if(length==1)
      {
        delete first;
-       first=last=NULL;
+       first=last=nullptr;
      }
      else
      {
        node *cur=first;
        first=first->next;
-       first->prev=NULL;
+       first->prev=nullptr;
        delete cur;
      }
      length--;
@@ -119,13 +119,13 @@ bool doubly_linkedlist::IsEmpty()
      else if(length==1)
      {
        delete last;
-       first=last=NULL;
+       first=last=nullptr;
      }
      else
      {
        node *cur=last;
        last=last->prev;
-       last->next=NULL;
+       last->next=nullptr;
        delete cur;
      }
      length--;
@@ -144,7 +144,7 @@ bool doubly_linkedlist::IsEmpty()
       else
       {
         node *cur=first->next;
-        while(cur!=NULL&&cur->item!=element)
+        while(cur!=nullptr&&cur->item!=element)
         {
           if(cur->item==element)
           {
@@ -152,11 +152,11 @@ bool doubly_linkedlist::IsEmpty()
           }
           cur=cur->next;
         }
-        if(cur==NULL)
+        if(cur==nullptr)
         {
           cout<<"not found"<<endl;
         }
-        else if(cur->next==NULL)
+        else if(cur->next==nullptr)
         {
           removeend();
         }
@@ -172,7 +172,7 @@ bool doubly_linkedlist::IsEmpty()
     void doubly_linkedlist::print()
     {
       node *cur=first;
-      while (cur!=NULL)
+      while (cur!=nullptr)
       {
         cout<<cur->item<<" ";
         cur=cur->next;
@@ -181,7 +181,7 @@ bool doubly_linkedlist::IsEmpty()
     void doubly_linkedlist::reverseprint()
     {
       node  *cur=last;
-      while (cur != NULL)
+      while (cur != nullptr)
       {
         cout<<cur->item<<" ";
         cur=cur->prev;

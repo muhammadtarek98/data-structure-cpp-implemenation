@@ -1,8 +1,8 @@
 #include"linkedlist.h"
 linked_list::linked_list()
 {
-  first=NULL;
-  last=NULL;
+  first=nullptr;
+  last=nullptr;
   length=0;
 }
 bool linked_list::IsEmpty()
@@ -20,7 +20,7 @@ void linked_list::insertfirst(int element)
   if(length==0)
   {
     first=last=newnode;
-    newnode->next=NULL;
+    newnode->next=nullptr;
   }
   else
   {
@@ -36,12 +36,12 @@ void linked_list::insertlast(int element)
   if(length==0)
   {
     first=last=newnode;
-    newnode->next=NULL;
+    newnode->next=nullptr;
   }
   else
   {
     last->next=newnode;
-    newnode->next=NULL;
+    newnode->next=nullptr;
     last=newnode;
   }
   length++;
@@ -80,10 +80,10 @@ void linked_list::insertAtPos(int pos,int element)
 void linked_list::print()
 {
   node *cur=first;
-  while (cur!=NULL)
+  while (cur!=nullptr)
   {
     std::cout<<cur->item;
-    if(cur->next!=NULL)
+    if(cur->next!=nullptr)
     {std::cout<<"->";}
     cur=cur->next;
   }
@@ -102,7 +102,7 @@ void linked_list::removefront()
   else if(length==1)
   {
     delete first;
-    first=last=NULL;
+    first=last=nullptr;
   }
   else
   {
@@ -116,7 +116,7 @@ int linked_list::searchelement(int element)
 {
   node *cur=first;
   int pos=0;
-  while (cur!=NULL)
+  while (cur!=nullptr)
   {
 
     if(cur->item==element)
@@ -141,7 +141,7 @@ void linked_list::removeend()
   else if(length==1)
   {
     delete last;
-    first=last=NULL;
+    first=last=nullptr;
   }
   else
   {
@@ -170,14 +170,14 @@ void linked_list::removepos(int element)
     delete cur;
     if(length==0)
     {
-      last=NULL;
+      last=nullptr;
     }
   }
   else
   {
     cur=first->next;
     prev=first;
-    while (cur!=NULL) {
+    while (cur!=nullptr) {
       if(cur->item==element)
       {
         break;
@@ -185,7 +185,7 @@ void linked_list::removepos(int element)
       prev=cur;
       cur=cur->next;
     }
-    if(cur==NULL)
+    if(cur==nullptr)
     {
       std::cout<<"element isn't found"<<std::endl;
       return;
@@ -204,9 +204,9 @@ void linked_list::removepos(int element)
 }
 void linked_list::reverses()
 {
-  node *prev=NULL,*cur=first,*nxt;
+  node *prev=nullptr,*cur=first,*nxt;
   nxt=cur->next;
-  while(nxt!=NULL)
+  while(nxt!=nullptr)
   {
     nxt=cur->next;
     cur->next=prev;

@@ -1,24 +1,24 @@
 #include"doubly_linked_list2.h"
 doublyLinkedList2::doublyLinkedList2()
 {
-	first = NULL;
-	last = NULL;
+	first = nullptr;
+	last = nullptr;
 	count = 0;
 }
 bool doublyLinkedList2::isEmpty()
 {
-	return (first == NULL);
+	return (first == nullptr);
 }
 void doublyLinkedList2::destroy()
 {
 	Node *temp;
-	while (first != NULL)
+	while (first != nullptr)
 	{
 		temp = first;
 		first = first->next;
 		delete temp;
 	}
-	last = NULL;
+	last = nullptr;
 	count = 0;
 }
 
@@ -27,7 +27,7 @@ void doublyLinkedList2::insertLast(int val) {
 	newNode->item = val;
 	if (count == 0) {
 		first = last = newNode;
-		newNode->next = newNode->prev = NULL;
+		newNode->next = newNode->prev = nullptr;
 	}
 	else {
 		newNode->next = NULL;
@@ -46,11 +46,11 @@ void doublyLinkedList2::insertFirst(int item)
 	newNode->item = item;
 	if (count == 0) {
 		first = last = newNode;
-		newNode->next = newNode->prev = NULL;
+		newNode->next = newNode->prev = nullptr;
 	}
 	else {
 		newNode->next = first;
-		newNode->prev = NULL;
+		newNode->prev = nullptr;
 		first->prev = newNode;
 		first = newNode;
 
@@ -95,13 +95,13 @@ void doublyLinkedList2::removeFirst()
 	else if (count == 1)//first == last
 	{
 		delete first;
-		last = first = NULL;
+		last = first = nullptr;
 	}
 	else
 	{
 		Node* current = first;
 		first = first->next;
-		first->prev = NULL;
+		first->prev = nullptr;
 		delete current;
 
 	}
@@ -144,14 +144,14 @@ void doublyLinkedList2::removeLast()
 	{
 		delete first;
 		//		delete last;
-		last = first = NULL;
+		last = first = nullptr;
 		count--;
 	}
 	else
 	{
 		Node *current = last;
 		last = last->prev;
-		last->next = NULL;
+		last->next = nullptr;
 		delete current;
 		count--;
 	}
@@ -179,18 +179,18 @@ void doublyLinkedList2::remove(int item)
 	}
 	else
 	{
-		while (current != NULL)//current->item!=element
+		while (current != nullptr)//current->item!=element
 		{
 			if (current->item == item)
 				break;
 			current = current->next;
 		}
 
-		if (current == NULL) {
+		if (current == nullptr) {
 			std::cout << "The item is not there\n";
 			return;
 		}
-		else if (current->next == NULL) {
+		else if (current->next == nullptr) {
 			removeLast();
 			return;
 		}
@@ -233,7 +233,7 @@ void doublyLinkedList2::reverse_display() {
 	else
 	{
 		Node* temp = last;
-		while (temp != NULL) {
+		while (temp != nullptr) {
 			std::cout << temp->item << " ";
 			temp = temp->prev;
 		}
